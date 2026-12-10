@@ -20,6 +20,10 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
+func init() {
+	SchemeBuilder.Register(registerTypes(&IPsecPolicy{}, &IPsecPolicyList{}))
+}
+
 // Policy defines the structure to configure an IPsec policy through
 // the Service info and its protocols and ports to be protected.
 type Policy struct {
@@ -59,8 +63,4 @@ type IPsecPolicyList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []IPsecPolicy `json:"items"`
-}
-
-func init() {
-	SchemeBuilder.Register(&IPsecPolicy{}, &IPsecPolicyList{})
 }

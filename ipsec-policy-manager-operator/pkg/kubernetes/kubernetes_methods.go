@@ -33,6 +33,13 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/log"
 )
 
+const (
+	// calicoAPIGroup is the API group of the Calico custom resources.
+	calicoAPIGroup = "crd.projectcalico.org"
+	// blockAffinitiesResource is the Calico resource that maps IP blocks to nodes.
+	blockAffinitiesResource = "blockaffinities"
+)
+
 // RetrieveResourceInfo gets resource information from kubernetes and returns
 // a list with the resources and/or an error in case of failure
 func (r *K8sResource) RetrieveResourceInfo() (*unstructured.UnstructuredList, error) {
@@ -223,9 +230,9 @@ func GetCurrentNodeConfiguration(currentNodeName string) (NodeInfo, error) {
 
 	// Get blockaffinities in the cluster
 	rBlock := K8sResource{
-		ApiGroup:   "crd.projectcalico.org",
+		ApiGroup:   calicoAPIGroup,
 		ApiVersion: "v1",
-		Resource:   "blockaffinities",
+		Resource:   blockAffinitiesResource,
 		NameSpace:  "",
 	}
 	blockaffinities, err := rBlock.RetrieveResourceInfo()
@@ -310,9 +317,9 @@ func GetNodesConfiguration() (NodesInfo, error) {
 
 		// Get blockaffinities in the cluster
 		rBlock := K8sResource{
-			ApiGroup:   "crd.projectcalico.org",
+			ApiGroup:   calicoAPIGroup,
 			ApiVersion: "v1",
-			Resource:   "blockaffinities",
+			Resource:   blockAffinitiesResource,
 			NameSpace:  "",
 		}
 		blockaffinities, err := rBlock.RetrieveResourceInfo()
@@ -396,9 +403,9 @@ func IsBlockaffinityConfigured(nodeName string) bool {
 
 	// Get blockaffinities in the cluster
 	rBlock := K8sResource{
-		ApiGroup:   "crd.projectcalico.org",
+		ApiGroup:   calicoAPIGroup,
 		ApiVersion: "v1",
-		Resource:   "blockaffinities",
+		Resource:   blockAffinitiesResource,
 		NameSpace:  "",
 	}
 	blockaffinities, err := rBlock.RetrieveResourceInfo()
